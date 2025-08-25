@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>坦克世界 - Tank World Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- 主菜单 -->
+        <div id="main-menu" class="scene">
+            <div class="menu-content">
+                <h1 class="game-title">坦克世界</h1>
+                <div class="menu-buttons">
+                    <button id="start-game" class="menu-btn primary">开始游戏</button>
+                    <button id="settings" class="menu-btn">设置</button>
+                    <button id="high-scores" class="menu-btn">高分榜</button>
+                    <button id="help" class="menu-btn">游戏说明</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 游戏界面 -->
+        <div id="game-scene" class="scene hidden">
+            <!-- 游戏画布 -->
+            <canvas id="game-canvas" width="1040" height="1040"></canvas>
+            
+            <!-- HUD界面 -->
+            <div id="hud">
+                <div id="hud-top">
+                    <div id="player-info">
+                        <div id="lives">
+                            <span class="icon">❤️</span>
+                            <span id="lives-count">3</span>
+                        </div>
+                    </div>
+                    <div id="score">
+                        <span>分数: </span>
+                        <span id="score-value">0</span>
+                    </div>
+                    <div id="level-info">
+                        <span>关卡: </span>
+                        <span id="level-value">1</span>
+                    </div>
+                </div>
+                
+                <div id="hud-bottom">
+                    <div id="enemies-left">
+                        <span class="icon">🚗</span>
+                        <span id="enemies-count">5</span>
+                    </div>
+                    <div id="power-ups">
+                        <!-- 道具效果显示区域 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 游戏控制按钮（移动端） -->
+            <div id="mobile-controls" class="mobile-only">
+                <div id="joystick">
+                    <div id="joystick-base">
+                        <div id="joystick-knob"></div>
+                    </div>
+                </div>
+                <button id="shoot-btn" class="control-btn">🔥</button>
+            </div>
+
+            <!-- 暂停菜单 -->
+            <div id="pause-menu" class="overlay hidden">
+                <div class="menu-content">
+                    <h2>游戏暂停</h2>
+                    <div class="menu-buttons">
+                        <button id="resume-game" class="menu-btn primary">继续游戏</button>
+                        <button id="restart-level" class="menu-btn">重新开始</button>
+                        <button id="back-to-menu" class="menu-btn">返回主菜单</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 设置界面 -->
+        <div id="settings-scene" class="scene hidden">
+            <div class="menu-content">
+                <h2>游戏设置</h2>
+                <div class="settings-group">
+                    <label>主音量</label>
+                    <input type="range" id="master-volume" min="0" max="100" value="80">
+                    <span id="master-volume-value">80%</span>
+                </div>
+                <div class="settings-group">
+                    <label>音效音量</label>
+                    <input type="range" id="sfx-volume" min="0" max="100" value="100">
+                    <span id="sfx-volume-value">100%</span>
+                </div>
+                <div class="settings-group">
+                    <label>背景音乐</label>
+                    <input type="range" id="music-volume" min="0" max="100" value="60">
+                    <span id="music-volume-value">60%</span>
+                </div>
+                <div class="menu-buttons">
+                    <button id="save-settings" class="menu-btn primary">保存设置</button>
+                    <button id="cancel-settings" class="menu-btn">取消</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 高分榜界面 -->
+        <div id="highscores-scene" class="scene hidden">
+            <div class="menu-content">
+                <h2>高分榜</h2>
+                <div id="scores-list">
+                    <!-- 高分记录将动态生成 -->
+                </div>
+                <div class="menu-buttons">
+                    <button id="clear-scores" class="menu-btn">清除记录</button>
+                    <button id="back-from-scores" class="menu-btn primary">返回</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 游戏说明界面 -->
+        <div id="help-scene" class="scene hidden">
+            <div class="menu-content">
+                <h2>游戏说明</h2>
+                <div class="help-content">
+                    <h3>游戏目标</h3>
+                    <p>消灭所有敌方坦克，保护你的基地不被摧毁。</p>
+                    
+                    <h3>操作控制</h3>
+                    <ul>
+                        <li><strong>W/↑:</strong> 向前移动</li>
+                        <li><strong>S/↓:</strong> 向后移动</li>
+                        <li><strong>A/←:</strong> 左转</li>
+                        <li><strong>D/→:</strong> 右转</li>
+                        <li><strong>空格:</strong> 射击</li>
+                        <li><strong>P:</strong> 暂停游戏</li>
+                    </ul>
+                    
+                    <h3>道具说明</h3>
+                    <ul>
+                        <li><strong>❤️ 生命补给:</strong> 恢复50生命值</li>
+                        <li><strong>🛡️ 护盾:</strong> 10秒内免疫伤害</li>
+                        <li><strong>⚡ 加速:</strong> 15秒内移动速度提升50%</li>
+                        <li><strong>🔥 火力强化:</strong> 20秒内伤害翻倍</li>
+                        <li><strong>∞ 无限弹药:</strong> 10秒内无射击冷却</li>
+                    </ul>
+                </div>
+                <div class="menu-buttons">
+                    <button id="back-from-help" class="menu-btn primary">返回</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 游戏结束界面 -->
+        <div id="game-over-scene" class="overlay hidden">
+            <div class="menu-content">
+                <h2 id="game-over-title">游戏结束</h2>
+                <div id="final-score">
+                    <p>最终分数: <span id="final-score-value">0</span></p>
+                    <p>到达关卡: <span id="final-level-value">1</span></p>
+                </div>
+                <div class="menu-buttons">
+                    <button id="play-again" class="menu-btn primary">再玩一次</button>
+                    <button id="back-to-main" class="menu-btn">返回主菜单</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 游戏脚本 -->
+    <script src="index.js"></script>
+</body>
+</html>
