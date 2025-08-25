@@ -1,0 +1,85 @@
+{
+  "description": "坦克世界游戏音频资源清单",
+  "version": "1.0.0",
+  "audio": {
+    "music": {
+      "menuMusic": {
+        "file": "menu-theme.ogg",
+        "description": "主菜单背景音乐",
+        "loop": true,
+        "volume": 0.7
+      },
+      "gameMusic": {
+        "file": "battle-theme.ogg", 
+        "description": "游戏战斗背景音乐",
+        "loop": true,
+        "volume": 0.6
+      },
+      "victoryMusic": {
+        "file": "victory-theme.ogg",
+        "description": "胜利音乐",
+        "loop": false,
+        "volume": 0.8
+      }
+    },
+    "effects": {
+      "tankShoot": {
+        "file": "tank-shoot.wav",
+        "description": "坦克射击音效",
+        "volume": 0.8
+      },
+      "bulletHit": {
+        "file": "bullet-hit.wav", 
+        "description": "子弹命中音效",
+        "volume": 0.7
+      },
+      "explosion": {
+        "file": "explosion.wav",
+        "description": "爆炸音效",
+        "volume": 0.9
+      },
+      "tankMove": {
+        "file": "tank-move.wav",
+        "description": "坦克移动音效",
+        "volume": 0.5,
+        "loop": true
+      },
+      "powerUpCollect": {
+        "file": "powerup-collect.wav",
+        "description": "道具收集音效",
+        "volume": 0.8
+      },
+      "tankDestroy": {
+        "file": "tank-destroy.wav",
+        "description": "坦克销毁音效",
+        "volume": 0.9
+      },
+      "gameStart": {
+        "file": "game-start.wav",
+        "description": "游戏开始音效",
+        "volume": 0.8
+      },
+      "gameOver": {
+        "file": "game-over.wav",
+        "description": "游戏结束音效",
+        "volume": 0.8
+      },
+      "levelComplete": {
+        "file": "level-complete.wav",
+        "description": "关卡完成音效",
+        "volume": 0.8
+      },
+      "buttonClick": {
+        "file": "button-click.wav",
+        "description": "按钮点击音效",
+        "volume": 0.6
+      }
+    }
+  },
+  "notes": [
+    "音频文件格式：推荐使用OGG格式用于音乐，WAV格式用于音效",
+    "所有音频文件应放置在assets/audio/目录下",
+    "音量值范围：0.0 - 1.0",
+    "如果音频文件不存在，AudioManager会输出警告但不会阻止游戏运行"
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "description": "坦克世界游戏图像资源清单",
+  "version": "1.0.0",
+  "images": {
+    "tanks": {
+      "playerTank": {
+        "file": "player-tank.png",
+        "description": "玩家坦克精灵图",
+        "width": 32,
+        "height": 32,
+        "frames": 1
+      },
+      "enemyTankBasic": {
+        "file": "enemy-tank-basic.png",
+        "description": "基础敌方坦克",
+        "width": 32,
+        "height": 32,
+        "frames": 1
+      },
+      "enemyTankHeavy": {
+        "file": "enemy-tank-heavy.png",
+        "description": "重型敌方坦克",
+        "width": 40,
+        "height": 40,
+        "frames": 1
+      },
+      "enemyTankFast": {
+        "file": "enemy-tank-fast.png",
+        "description": "快速敌方坦克",
+        "width": 28,
+        "height": 28,
+        "frames": 1
+      },
+      "enemyTankSniper": {
+        "file": "enemy-tank-sniper.png",
+        "description": "狙击敌方坦克",
+        "width": 32,
+        "height": 32,
+        "frames": 1
+      }
+    },
+    "terrain": {
+      "brickWall": {
+        "file": "brick-wall.png",
+        "description": "砖墙地形",
+        "width": 20,
+        "height": 20,
+        "destructible": true
+      },
+      "steelWall": {
+        "file": "steel-wall.png",
+        "description": "钢墙地形",
+        "width": 20,
+        "height": 20,
+        "destructible": false
+      },
+      "grass": {
+        "file": "grass.png",
+        "description": "草地地形",
+        "width": 20,
+        "height": 20,
+        "concealment": true
+      },
+      "water": {
+        "file": "water.png",
+        "description": "水域地形",
+        "width": 20,
+        "height": 20,
+        "animated": true,
+        "frames": 4
+      },
+      "base": {
+        "file": "base.png",
+        "description": "基地建筑",
+        "width": 40,
+        "height": 40,
+        "frames": 1
+      },
+      "bush": {
+        "file": "bush.png",
+        "description": "灌木地形",
+        "width": 20,
+        "height": 20,
+        "concealment": true
+      }
+    },
+    "projectiles": {
+      "bullet": {
+        "file": "bullet.png",
+        "description": "普通子弹",
+        "width": 8,
+        "height": 8,
+        "frames": 1
+      },
+      "missile": {
+        "file": "missile.png",
+        "description": "导弹",
+        "width": 12,
+        "height": 12,
+        "frames": 1
+      }
+    },
+    "powerups": {
+      "healthPowerUp": {
+        "file": "powerup-health.png",
+        "description": "生命值道具",
+        "width": 16,
+        "height": 16,
+        "animated": true,
+        "frames": 8
+      },
+      "armorPowerUp": {
+        "file": "powerup-armor.png",
+        "description": "护甲道具",
+        "width": 16,
+        "height": 16,
+        "animated": true,
+        "frames": 8
+      },
+      "speedPowerUp": {
+        "file": "powerup-speed.png",
+        "description": "速度道具",
+        "width": 16,
+        "height": 16,
+        "animated": true,
+        "frames": 8
+      },
+      "fireRatePowerUp": {
+        "file": "powerup-firerate.png",
+        "description": "射速道具",
+        "width": 16,
+        "height": 16,
+        "animated": true,
+        "frames": 8
+      },
+      "damagePowerUp": {
+        "file": "powerup-damage.png",
+        "description": "伤害道具",
+        "width": 16,
+        "height": 16,
+        "animated": true,
+        "frames": 8
+      },
+      "shieldPowerUp": {
+        "file": "powerup-shield.png",
+        "description": "护盾道具",
+        "width": 16,
+        "height": 16,
+        "animated": true,
+        "frames": 8
+      }
+    },
+    "effects": {
+      "explosion": {
+        "file": "explosion-sprite.png",
+        "description": "爆炸动画",
+        "width": 64,
+        "height": 64,
+        "frames": 16,
+        "frameRate": 30
+      },
+      "smoke": {
+        "file": "smoke-sprite.png",
+        "description": "烟雾动画",
+        "width": 32,
+        "height": 32,
+        "frames": 12,
+        "frameRate": 20
+      },
+      "sparks": {
+        "file": "sparks-sprite.png",
+        "description": "火花动画",
+        "width": 24,
+        "height": 24,
+        "frames": 8,
+        "frameRate": 24
+      },
+      "muzzleFlash": {
+        "file": "muzzle-flash-sprite.png",
+        "description": "枪口闪光",
+        "width": 16,
+        "height": 16,
+        "frames": 4,
+        "frameRate": 60
+      }
+    },
+    "ui": {
+      "healthBar": {
+        "file": "health-bar.png",
+        "description": "生命值条",
+        "width": 100,
+        "height": 8
+      },
+      "minimap": {
+        "file": "minimap-frame.png",
+        "description": "小地图边框",
+        "width": 150,
+        "height": 150
+      },
+      "crosshair": {
+        "file": "crosshair.png",
+        "description": "准星",
+        "width": 24,
+        "height": 24
+      },
+      "buttonBackground": {
+        "file": "button-bg.png",
+        "description": "按钮背景",
+        "width": 120,
+        "height": 40,
+        "nine_slice": true
+      }
+    },
+    "background": {
+      "menuBackground": {
+        "file": "menu-background.jpg",
+        "description": "主菜单背景",
+        "width": 1920,
+        "height": 1080
+      },
+      "gameBackground": {
+        "file": "game-background.jpg",
+        "description": "游戏背景纹理",
+        "width": 256,
+        "height": 256,
+        "tileable": true
+      }
+    }
+  },
+  "spritesheets": {
+    "tankAnimations": {
+      "file": "tank-animations.png",
+      "description": "坦克动画合集",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "animations": {
+        "playerIdle": { "frames": [0, 1, 2, 3], "frameRate": 8 },
+        "playerMove": { "frames": [4, 5, 6, 7], "frameRate": 12 },
+        "enemyIdle": { "frames": [8, 9, 10, 11], "frameRate": 8 },
+        "enemyMove": { "frames": [12, 13, 14, 15], "frameRate": 12 }
+      }
+    }
+  },
+  "notes": [
+    "图像文件格式：推荐使用PNG格式以支持透明度",
+    "所有图像文件应放置在assets/images/目录下",
+    "精灵图尺寸基于20像素网格系统设计",
+    "动画帧数表示完整动画循环的帧数",
+    "如果图像文件不存在，游戏将使用彩色矩形作为占位符"
+  ]
+}

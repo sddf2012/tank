@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>坦克世界游戏 - 图像资源生成器</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #2c3e50;
+            color: #ecf0f1;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #34495e;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #3498db;
+            margin-bottom: 30px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #7f8c8d;
+            border-radius: 8px;
+        }
+        
+        .section h2 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+        
+        .button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .button:hover {
+            background-color: #2980b9;
+        }
+        
+        .button:disabled {
+            background-color: #95a5a6;
+            cursor: not-allowed;
+        }
+        
+        .preview-area {
+            border: 2px dashed #bdc3c7;
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 5px;
+            min-height: 100px;
+            background-color: #ecf0f1;
+            color: #2c3e50;
+            text-align: center;
+        }
+        
+        .progress {
+            width: 100%;
+            height: 20px;
+            background-color: #bdc3c7;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background-color: #27ae60;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .log {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+            margin: 10px 0;
+        }
+        
+        .warning {
+            background-color: #f39c12;
+            color: #2c3e50;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        
+        .info {
+            background-color: #3498db;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        
+        .generated-images {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .image-preview {
+            text-align: center;
+            padding: 10px;
+            background-color: #ecf0f1;
+            border-radius: 5px;
+        }
+        
+        .image-preview img {
+            max-width: 80px;
+            max-height: 80px;
+            border: 1px solid #bdc3c7;
+            border-radius: 3px;
+        }
+        
+        .image-preview .filename {
+            font-size: 10px;
+            color: #7f8c8d;
+            margin-top: 5px;
+            word-break: break-word;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 坦克世界游戏图像资源生成器</h1>
+        
+        <div class="info">
+            <strong>说明：</strong>此工具可以生成游戏所需的基础图像资源。生成的图像将自动下载到您的电脑上。
+        </div>
+        
+        <div class="section">
+            <h2>🎯 快速生成</h2>
+            <button class="button" onclick="generateAllAssets()">生成所有游戏资源</button>
+            <button class="button" onclick="generateCoreAssets()">仅生成核心资源</button>
+            <button class="button" onclick="clearPreview()">清空预览</button>
+            
+            <div class="progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div id="progressText">准备就绪</div>
+        </div>
+        
+        <div class="section">
+            <h2>🎨 分类生成</h2>
+            <button class="button" onclick="generateCategory('tanks')">坦克图像</button>
+            <button class="button" onclick="generateCategory('terrain')">地形图像</button>
+            <button class="button" onclick="generateCategory('projectiles')">子弹图像</button>
+            <button class="button" onclick="generateCategory('powerups')">道具图像</button>
+            <button class="button" onclick="generateCategory('ui')">UI图像</button>
+        </div>
+        
+        <div class="section">
+            <h2>👀 实时预览</h2>
+            <div class="generated-images" id="previewArea">
+                <div style="grid-column: 1 / -1; text-align: center; color: #7f8c8d; padding: 20px;">
+                    点击上方按钮开始生成图像资源...
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>📋 生成日志</h2>
+            <div class="log" id="logArea">
+                等待生成操作...
+            </div>
+        </div>
+        
+        <div class="warning">
+            <strong>注意：</strong>
+            <ul>
+                <li>生成的图像为占位资源，适用于游戏开发测试</li>
+                <li>实际游戏发布时建议使用专业设计的艺术资源</li>
+                <li>确保浏览器允许下载多个文件</li>
+            </ul>
+        </div>
+    </div>
+
+    <script type="module">
+        // 导入图像生成器
+        import { imageGeneration } from './image-generator.js';
+        
+        let generatedCount = 0;
+        let totalToGenerate = 0;
+        
+        function log(message) {
+            const logArea = document.getElementById('logArea');
+            const timestamp = new Date().toLocaleTimeString();
+            logArea.innerHTML += `[${timestamp}] ${message}<br>`;
+            logArea.scrollTop = logArea.scrollHeight;
+        }
+        
+        function updateProgress(current, total) {
+            const percentage = total > 0 ? (current / total) * 100 : 0;
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+            
+            progressBar.style.width = percentage + '%';
+            progressText.textContent = `${current}/${total} (${Math.round(percentage)}%)`;
+        }
+        
+        function addImagePreview(filename, dataUrl) {
+            const previewArea = document.getElementById('previewArea');
+            
+            // 首次添加时清空占位文本
+            if (generatedCount === 1) {
+                previewArea.innerHTML = '';
+            }
+            
+            const imageDiv = document.createElement('div');
+            imageDiv.className = 'image-preview';
+            
+            const img = document.createElement('img');
+            img.src = dataUrl;
+            img.alt = filename;
+            
+            const filenameDiv = document.createElement('div');
+            filenameDiv.className = 'filename';
+            filenameDiv.textContent = filename;
+            
+            imageDiv.appendChild(img);
+            imageDiv.appendChild(filenameDiv);
+            previewArea.appendChild(imageDiv);
+        }
+        
+        function downloadImage(filename, dataUrl) {
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = dataUrl;
+            link.style.display = 'none';
+            
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+        
+        async function generateCategory(category) {
+            if (!imageGeneration[category]) {
+                log(`错误：未找到类别 "${category}"`);
+                return;
+            }
+            
+            const categoryImages = imageGeneration[category];
+            const imageCount = Object.keys(categoryImages).length;
+            
+            log(`开始生成 ${category} 类别的 ${imageCount} 个图像...`);
+            
+            generatedCount = 0;
+            totalToGenerate = imageCount;
+            updateProgress(0, imageCount);
+            
+            for (const [filename, generator] of Object.entries(categoryImages)) {
+                try {
+                    const dataUrl = generator();
+                    addImagePreview(filename, dataUrl);
+                    downloadImage(filename, dataUrl);
+                    
+                    generatedCount++;
+                    updateProgress(generatedCount, totalToGenerate);
+                    
+                    log(`✓ 生成成功: ${filename}`);
+                    
+                    // 添加小延迟避免浏览器阻塞下载
+                    await new Promise(resolve => setTimeout(resolve, 100));
+                    
+                } catch (error) {
+                    log(`✗ 生成失败: ${filename} - ${error.message}`);
+                }
+            }
+            
+            log(`${category} 类别生成完成！`);
+        }
+        
+        async function generateAllAssets() {
+            log('开始生成所有游戏资源...');
+            
+            const categories = Object.keys(imageGeneration);
+            let totalImages = 0;
+            
+            // 计算总数
+            for (const category of categories) {
+                totalImages += Object.keys(imageGeneration[category]).length;
+            }
+            
+            generatedCount = 0;
+            totalToGenerate = totalImages;
+            updateProgress(0, totalImages);
+            
+            for (const category of categories) {
+                log(`正在生成 ${category} 类别...`);
+                
+                for (const [filename, generator] of Object.entries(imageGeneration[category])) {
+                    try {
+                        const dataUrl = generator();
+                        addImagePreview(filename, dataUrl);
+                        downloadImage(filename, dataUrl);
+                        
+                        generatedCount++;
+                        updateProgress(generatedCount, totalToGenerate);
+                        
+                        log(`✓ ${filename}`);
+                        
+                        // 添加延迟
+                        await new Promise(resolve => setTimeout(resolve, 50));
+                        
+                    } catch (error) {
+                        log(`✗ ${filename} - ${error.message}`);
+                    }
+                }
+            }
+            
+            log('🎉 所有资源生成完成！');
+        }
+        
+        async function generateCoreAssets() {
+            const coreAssets = {
+                'player-tank.png': imageGeneration.tanks['player-tank.png'],
+                'enemy-tank-basic.png': imageGeneration.tanks['enemy-tank-basic.png'],
+                'brick-wall.png': imageGeneration.terrain['brick-wall.png'],
+                'steel-wall.png': imageGeneration.terrain['steel-wall.png'],
+                'bullet.png': imageGeneration.projectiles['bullet.png'],
+                'powerup-health.png': imageGeneration.powerups['powerup-health.png']
+            };
+            
+            log('开始生成核心游戏资源...');
+            
+            generatedCount = 0;
+            totalToGenerate = Object.keys(coreAssets).length;
+            updateProgress(0, totalToGenerate);
+            
+            for (const [filename, generator] of Object.entries(coreAssets)) {
+                try {
+                    const dataUrl = generator();
+                    addImagePreview(filename, dataUrl);
+                    downloadImage(filename, dataUrl);
+                    
+                    generatedCount++;
+                    updateProgress(generatedCount, totalToGenerate);
+                    
+                    log(`✓ 核心资源: ${filename}`);
+                    
+                    await new Promise(resolve => setTimeout(resolve, 100));
+                    
+                } catch (error) {
+                    log(`✗ ${filename} - ${error.message}`);
+                }
+            }
+            
+            log('🎉 核心资源生成完成！');
+        }
+        
+        function clearPreview() {
+            const previewArea = document.getElementById('previewArea');
+            previewArea.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; color: #7f8c8d; padding: 20px;">预览区域已清空</div>';
+            
+            generatedCount = 0;
+            totalToGenerate = 0;
+            updateProgress(0, 0);
+            
+            log('预览区域已清空');
+        }
+        
+        // 将函数暴露到全局作用域
+        window.generateAllAssets = generateAllAssets;
+        window.generateCoreAssets = generateCoreAssets;
+        window.generateCategory = generateCategory;
+        window.clearPreview = clearPreview;
+        
+        // 初始化日志
+        log('图像资源生成器已准备就绪');
+        log('请点击上方按钮开始生成游戏资源');
+    </script>
+</body>
+</html>
